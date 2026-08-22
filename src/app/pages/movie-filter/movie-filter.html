@@ -1,0 +1,39 @@
+<div class="w-full h-full flex flex-col items-center select-none">
+    <div class="fixed left-4 text-[#a06ee1] top-4 flex flex-col gap-5">
+        <p class="text-2xl  font-bold tracking-widest italic uppercase">Movie Time</p>
+        <select [(ngModel)]="filterByType" title="filter by type" class="border border-[#a06ee1] uppercase w-80 text-2xl rounded-md text-xl p-2">
+            <option value="">select by type</option>
+            <option value="Movie">Movies</option>
+            <option value="Series">Series</option>
+            <option value="Anime">Animes</option>
+        </select>
+        <select [(ngModel)]="filterByGenre" title="filter by type" class="border border-[#a06ee1] uppercase w-80 text-2xl rounded-md text-xl p-2">
+            <option value="">select by genre</option>
+            <option value="Horror">Horror</option>
+            <option value="Sci-Fi">Sci-Fi</option>
+            <option value="Comedy">Comedy</option>
+            <option value="Supernatural">Supernatural</option>
+            <option value="Drama">Drama</option>
+        </select>
+        <input type="search" [(ngModel)]="search" placeholder="search by movie name" class=" w-80 uppercase rounded-md text-xl p-2  border border-[#a06ee1]">
+    </div>
+@if(movieData != null)
+{
+    <div class="grid grid-cols-3 gap-x-8 gap-y-4">
+        @for (movie of movieData | movieFilterPipe:filterByType:search:filterByGenre; track $index) {
+            <div class="flex flex-col w-35 h-52 items-center gap-2 select-none cursor-pointer hover:scale-105 active:scale-95 transition-all border border-white py-2 rounded-lg bg-[#a06ee1]/20">
+                <img [src]="movie.imagePath" class="object-cover w-30  h-40 rounded-lg" alt="poster">
+                <div class="w-[80%] overflow-hidden text-center">
+                    <p class="text-white whitespace-nowrap font-semibold  marquee-text"
+                    [ngClass]="isLongTitle(movie.title) ? 'long' : ''">
+                        {{movie.title}}
+                    </p>
+                </div>
+            </div>
+        }
+    </div>
+}
+@else {
+    <p class="text-center text-2xl text-white uppercase tracking-widest italic font-bold">loading data...</p>
+}
+</div>
