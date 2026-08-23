@@ -4,6 +4,7 @@ import { Genre, IMovie, MovieType } from './movie-filter.model';
 import { NgClass } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MovieFilterPipe } from '../../pipes/movie-filter-pipe-pipe';
+import { ModalService } from '../../core/services/modal.service';
 
 
 @Component({
@@ -17,11 +18,18 @@ export class MovieFilter {
   filterByType:MovieType | string = ""
   filterByGenre:Genre | string = ""
   search:string = ""
-  constructor(_movieService: MovieService){
+  constructor(_movieService: MovieService,private _modalService: ModalService){
     this.movieData = _movieService.movies as IMovie[]
     console.log(this.movieData)
   }  
   isLongTitle(title: string): boolean {
     return title.length > 15;
+  }
+  showModal(data:IMovie)
+  {
+    this._modalService.SetShowModal(true,{
+      title: data.title,
+      content: ``
+    })
   }
 }

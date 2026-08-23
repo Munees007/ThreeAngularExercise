@@ -25,6 +25,8 @@
               }
             ],
             "styles": [
+              "@ngxpert/hot-toast/themes/glassmorphism.css",
+              "@ngxpert/hot-toast/styles.css",
               "src/styles.css"
             ]
           },

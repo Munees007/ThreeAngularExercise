@@ -1,1 +1,32 @@
-<p>billing works!</p>
+<p class="text-2xl text-white uppercase tracking-widest font-bold mb-3">Bill Invoice</p>
+<form [formGroup]="billForm" class="flex flex-col gap-5 select-none" (ngSubmit)="submitBill()">
+    <div class="flex items-center gap-5">
+        <input formControlName="branch" placeholder="Branch" class="border text-white border-gray-500 p-2 rounded-lg"
+            [placeholder]="'Branch'" />
+        <input formControlName="customerName" placeholder="Customer Name"
+            class="border text-white border-gray-500 p-2 rounded-lg" />
+        <input title="BillDate" formControlName="billDate" type="date"
+            class="border text-white border-gray-500 p-2 rounded-lg" />
+            <button type="button" class="border w-fit text-white  border-gray-500 p-2 rounded-lg" (click)="addBillItem()">Add
+        Item</button>
+    </div>
+    <div formArrayName="billItems" class="flex flex-col gap-3">
+        @for (item of billItems.controls; track $index) {
+        <div [formGroupName]="$index" class="flex items-center gap-5">
+            <input formControlName="itemName" placeholder="Item Name"
+                class="border text-white border-gray-500 p-2 rounded-lg" />
+            <input formControlName="quantity" placeholder="Quantity" type="number" (input)="calculateItemTotal($index)"
+                class="border text-white border-gray-500 p-2 rounded-lg" />
+            <input formControlName="unitPrice" type="number" placeholder="Unit Price"
+                (input)="calculateItemTotal($index)" class="border text-white border-gray-500 p-2 rounded-lg" />
+            <input formControlName="totalPrice" type="number" readonly placeholder="TotalPrice"
+                class="border text-white border-gray-500 p-2 rounded-lg" />
+            <button type="button" class="border text-white bg-red-500 border-gray-500 p-2 rounded-lg"
+                (click)="removeBillItem($index)">Remove</button>
+        </div>
+        }
+    </div>
+
+    <button type="submit" class="border text-white bg-green-500 w-100 border-gray-500 p-2 rounded-lg"
+                >Submit Bill</button>
+</form>

@@ -1,0 +1,11 @@
+@if(modalService.GetShowModal)
+{
+    <div class="absolute text-white z-200 top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] bg-[#191a19]/90 p-3 rounded-lg w-[80%] h-[90%]">
+        <div class="flex justify-between items-center">
+            <p class="text-xl font-bold tracking-widest">{{modalService.data.title}}</p>
+            <button (click)="closeModal()" class="outline-0 hover:scale-105 active:scale-95 transition-all cursor-pointer">✖</button>
+        </div>
+        <hr class="border mt-1 mb-1">
+        <div [innerHTML]="modalService.data.content"></div>
+    </div>
+}

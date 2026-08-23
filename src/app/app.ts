@@ -1,10 +1,11 @@
 import { NgStyle } from '@angular/common';
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { CustomModal } from "../shared/components/custom-modal/custom-modal";
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, NgStyle],
+  imports: [RouterOutlet, NgStyle, CustomModal],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
